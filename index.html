@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Текстовый планировщик задач</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="glow-orb"></div>
+
+<div class="container">
+  <header>
+    <div class="logo"><span class="logo-dot"></span> Планировщик</div>
+    <h1>Пишите задачи <span>текстом</span></h1>
+    <p class="subtitle">Просто введите мысли — алгоритм разберёт их на задачи с датами и приоритетами</p>
+  </header>
+
+  <div class="input-section">
+    <textarea id="inputText" placeholder="Завтра в 15:00 позвонить клиенту, вечером купить молоко, а ещё нужно срочно доделать отчёт до пятницы..."></textarea>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="parseText()">✦ Разобрать текст</button>
+      <button class="btn-ghost" onclick="clearAll()">Очистить всё</button>
+      <button class="btn-ghost btn-sm" onclick="loadExample()">Загрузить пример</button>
+    </div>
+  </div>
+
+  <!-- Confirm banner -->
+  <div class="confirm-banner" id="confirmBanner">
+    <h3>❓ Обнаружены действия — добавить как задачи?</h3>
+    <ul class="confirm-list" id="confirmList"></ul>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <span class="filter-label">Фильтр:</span>
+    <button class="filter-btn active" onclick="setFilter('all', this)">Все</button>
+    <button class="filter-btn" onclick="setFilter('active', this)">Активные</button>
+    <button class="filter-btn" onclick="setFilter('done', this)">Выполненные</button>
+    <div style="flex:1"></div>
+    <div class="sort-row">
+      <select class="sort-select" onchange="setSortAndRender(this.value)">
+        <option value="created">По добавлению</option>
+        <option value="date">По дате</option>
+        <option value="priority">По приоритету</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Tasks -->
+  <div class="tasks-header">
+    <div class="tasks-count" id="tasksCount"></div>
+  </div>
+
+  <div class="task-list" id="taskList"></div>
+
+  <div class="empty-state" id="emptyState">
+    <div class="icon">✦</div>
+    <div>Задач пока нет.<br>Введите текст выше и нажмите «Разобрать».</div>
+  </div>
+
+  <div id="doneSectionTitle" class="section-done-title" style="display:none">Выполненные</div>
+  <div class="task-list" id="doneList"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
